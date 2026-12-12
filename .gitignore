@@ -1,0 +1,24 @@
+# Veri, model ve geçici çıktılar
+data/raw/*.parquet
+data/raw/*.csv
+data/processed/*
+!data/processed/.gitkeep
+models/*
+!models/.gitkeep
+checkpoints/*
+!checkpoints/.gitkeep
+
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+Untitled*.ipynb
+
+# Spark & Sistem
+spark-warehouse/
+metastore_db/
+derby.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+.git
+data/
+models/
+checkpoints/
+notebooks/
+rapor/
+__pycache__/
+.venv/
+.ipynb_checkpoints/
