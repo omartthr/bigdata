@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 from typing import Any
 
+import numpy as np
 import pandas as pd
 from IPython.display import HTML, display
 
@@ -59,14 +60,19 @@ def show_table(
     pdf = df.head(max_rows).copy()
 
     def _fmt(v: Any) -> str:
-        if pd.isna(v):
+        if v is None or (isinstance(v, float) and np.isnan(v)):
             return "—"
-        if isinstance(v, (int,)) and not isinstance(v, bool):
-            return f"{v:,}"
-        if isinstance(v, float):
-            if abs(v) >= 1000:
+        if isinstance(v, (bool, np.bool_)):
+            return "Evet" if v else "Hayır"
+        if isinstance(v, (int, np.integer)):
+            return f"{int(v):,}"
+        if isinstance(v, (float, np.floating)):
+            v = float(v)
+            if abs(v) >= 10:
                 return f"{v:,.2f}"
-            return f"{v:.4f}".rstrip("0").rstrip(".") if abs(v) < 10 else f"{v:,.2f}"
+            s = f"{v:.4f}".rstrip("0")
+            whole, _, frac = s.partition(".")
+            return f"{whole}.{frac.ljust(2, '0')}"
         return html.escape(str(v))
 
     headers = "".join(
@@ -77,7 +83,7 @@ def show_table(
     )
 
     body_rows = []
-    for r_idx, (_, row) in enumerate(pdf.iterrows()):
+    for r_idx, row in enumerate(pdf.itertuples(index=False, name=None)):
         if highlight_first and r_idx == 0:
             bg = "#dcfce7"
             fw = "600"
